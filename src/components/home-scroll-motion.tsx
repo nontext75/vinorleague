@@ -96,9 +96,12 @@ export function HomeScrollMotion() {
       const anims: { stop: () => void }[] = [];
       if (!entered && window.scrollY < 20) {
         heroEntranceElements.forEach((element, index) => {
-          anims.push(animate(element, {
-            transform: [`translate3d(0, ${index < 3 ? motionSettings.enterDistance : motionSettings.enterDistance * 0.55}px, 0)`, 'translate3d(0, 0, 0)'],
-          }, { duration: motionSettings.enterDuration, delay: 0.03 + index * motionSettings.stagger * 0.7, ease: motionEase }));
+          const title = element.classList.contains(styles.titleLine);
+          // The hero title reveals with a blur once and comes to rest; it never loops.
+          anims.push(animate(element, title
+            ? { opacity: [0, 1], filter: ['blur(14px)', 'blur(0px)'], transform: [`translate3d(0, ${motionSettings.enterDistance}px, 0)`, 'translate3d(0, 0, 0)'] }
+            : { transform: [`translate3d(0, ${motionSettings.enterDistance * 0.55}px, 0)`, 'translate3d(0, 0, 0)'] },
+          { duration: motionSettings.enterDuration * (title ? 1.25 : 1), delay: 0.03 + index * motionSettings.stagger * 0.7, ease: motionEase }));
         });
       }
       entered = true;
@@ -168,12 +171,13 @@ export function HomeScrollMotion() {
       const scenes = [
         scene(home.querySelector('[data-statement-panel]'), select(styles.philosophy), 1.1),
         scene(experience, experienceStage, 2.0),
+        scene(home.querySelector('[data-inquiry-panel]'), select(styles.inquiry), 0.9),
         scene(select(styles.methodPanel), select(styles.method), 1.8),
         scene(select(styles.insightsPanel), select(styles.insights), 1.4),
       ];
       if (scenes.some(item => !item)) return;
-      const [statement, work, method, insights] = scenes as Scene[];
-      const chapters = [statement, work, method, insights];
+      const [statement, work, inquiry, method, insights] = scenes as Scene[];
+      const chapters = [statement, work, inquiry, method, insights];
       const galleryCards = [...gallery.querySelectorAll<HTMLElement>('li')];
       const workHeading = experienceStage.querySelector<HTMLElement>('.section-header');
       const workTitle = experienceStage.querySelector<HTMLElement>('#experience-title');
@@ -228,9 +232,12 @@ export function HomeScrollMotion() {
       const entranceAnimations: { stop: () => void }[] = [];
       if (!entered && window.scrollY < 20) {
         heroEntranceElements.forEach((element, index) => {
-          entranceAnimations.push(animate(element, {
-            transform: [`translate3d(0, ${index < 3 ? 32 : 14}px, 0)`, 'translate3d(0, 0, 0)'],
-          }, { duration: index < 3 ? motionSettings.enterDuration * 1.08 : motionSettings.enterDuration * 0.86, delay: 0.04 + index * motionSettings.stagger * 0.65, ease: motionEase }));
+          const title = element.classList.contains(styles.titleLine);
+          // The hero title reveals with a blur once and comes to rest; it never loops.
+          entranceAnimations.push(animate(element, title
+            ? { opacity: [0, 1], filter: ['blur(14px)', 'blur(0px)'], transform: ['translate3d(0, 32px, 0)', 'translate3d(0, 0, 0)'] }
+            : { transform: ['translate3d(0, 14px, 0)', 'translate3d(0, 0, 0)'] },
+          { duration: title ? motionSettings.enterDuration * 1.35 : motionSettings.enterDuration * 0.86, delay: 0.04 + index * motionSettings.stagger * 0.65, ease: motionEase }));
         });
       }
       entered = true;
@@ -458,7 +465,7 @@ export function HomeScrollMotion() {
         openingTracks.forEach(track => track.animation.cancel());
         entranceAnimations.forEach(animation => animation.stop());
         [...entranceElements, ...heroEntranceElements, hero, heroContent, gallery, methodPicture].forEach(element => {
-          if (element) { element.style.opacity = ''; element.style.transform = ''; element.style.clipPath = ''; element.style.pointerEvents = ''; }
+          if (element) { element.style.opacity = ''; element.style.transform = ''; element.style.clipPath = ''; element.style.pointerEvents = ''; element.style.filter = ''; }
         });
         chapters.forEach(chapter => {
           chapter.root.style.height = '';
