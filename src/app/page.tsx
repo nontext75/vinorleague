@@ -51,7 +51,7 @@ export default async function Home() {
           id="experience-title"
           title="Experience"
           layout="row"
-          description="제품의 방향부터 인터페이스와 브랜드까지. 생각을 실제 경험으로 옮긴 작업들입니다."
+          description="금융, 교육, 커머스, 캐릭터까지. 비즈니스 과제를 실제 작동하는 화면과 브랜드로 풀어낸 대표 작업입니다."
           href="/work"
           label="전체 작업 보기"
         />
@@ -74,9 +74,9 @@ export default async function Home() {
           className={styles.sectionIntro}
           id="insights-title"
           title={<>Ideas &<br /> Insights</>}
-          description={<>브랜드와 제품, 디자인을 바라보는 관점.<br />일하며 발견한 생각을 나눕니다.</>}
+          description={<>브랜드와 제품, 현장의 협업에서 건진 생각들.<br />작업하며 부딪힌 질문과 기준을 기록합니다.</>}
           href="/news"
-          label="View all stories"
+          label="이야기 전체 보기"
         />
         <StoryList items={stories.slice(0, 3)} />
       </div>
