@@ -8,7 +8,7 @@ import { clients } from '@/lib/content';
 import { site } from '@/lib/site-content';
 import logoMetrics from '@/lib/client-logo-metrics.json';
 import styles from '@/app/home-editorial.module.css';
-export function StatementSection({title=<>{['We focus on', 'essential value and', 'elevate it with beauty.'].map(line => <span className={styles.statementLine} key={line}>{line}</span>)}</>,lead='기획이 흔들리면 화면도 흔들립니다. 본질부터 정리한 뒤 보기 좋게 만듭니다.',children,headingAs='h2'}:{title?:ReactNode;lead?:string;children?:ReactNode;headingAs?:'h1'|'h2'}) {
+export function StatementSection({title=<>{['We focus on', 'essential value and', 'elevate it with beauty.'].map(line => <span className={styles.statementLine} key={line}>{line}</span>)}</>,lead='우리는 본질적인 가치에 집중하고, 그 위에 아름다움을 더합니다.',children,headingAs='h2'}:{title?:ReactNode;lead?:string;children?:ReactNode;headingAs?:'h1'|'h2'}) {
  return <section className={`${styles.philosophy} container`} aria-labelledby="philosophy-title"><div data-scene-content><Heading as={headingAs} id="philosophy-title" language="en" className={styles.manifestoTitle}>{title}</Heading><div className={styles.philosophyBody}><div><Body size="lead" strong className={styles.philosophyLead}>{lead}</Body><Body>{children || site.description}</Body></div><TextLink href="/studio">스튜디오 소개</TextLink></div></div></section>;
 }
 export function ServicesSection({studio=false}:{studio?:boolean}) {
