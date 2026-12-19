@@ -26,8 +26,10 @@ const render14Templates = [
 export function Render14Section() {
  return <section className={styles.render14} id="render14" aria-labelledby="render14-title"><div className={`container ${styles.render14Inner}`}>
   <div className={styles.render14Head}>
-   <div><Heading as="h2" id="render14-title" language="en" className={styles.render14Title}>render14</Heading><Body size="lead" strong className={styles.render14Relation}>템플릿으로 빠르게 시작하는 제작</Body></div>
-   <div className={styles.render14Meta}><Body className={styles.render14Price}>랜딩 1페이지 기준 100만 원부터, 최소 1주, 부가세 별도</Body><a className={styles.render14Cta} href="https://render14.com/ko" target="_blank" rel="noopener noreferrer">render14 보기 <ArrowUpRight size={20} aria-hidden="true" /></a></div>
+   <Heading as="h2" id="render14-title" language="en" className={styles.render14Title}>render14</Heading>
+   <Body className={styles.render14Price}>랜딩 1페이지 기준 100만 원부터, 최소 1주, 부가세 별도</Body>
+   <Body size="lead" strong className={styles.render14Relation}>템플릿으로 빠르게 시작하는 제작</Body>
+   <a className={`action-button action-solid ${styles.render14Cta}`} href="https://render14.com/ko" target="_blank" rel="noopener noreferrer">render14 보기 <ArrowUpRight size={20} aria-hidden="true" /></a>
   </div>
   <ul className={styles.render14Grid} aria-label="render14 템플릿 예시">{render14Templates.map(template => <li key={template.code}><figure className={styles.render14Card}><div className={styles.render14Thumb}><img src={template.image} alt={`${template.category} 템플릿 ${template.name}`} width={template.width} height={template.height} loading="lazy" decoding="async" /></div><figcaption><span>{template.category}</span> {template.name}</figcaption></figure></li>)}</ul>
  </div></section>;

@@ -201,15 +201,16 @@
 .philosophyBody > :global(.text-link) { margin-top: 24px; }
 
 /* The home page follows the six reference sections; studio keeps its own spacing. */
-.home .heroInner { min-height: max(720px, 88svh); height: auto; }
-.home .heroTitle { font-size: clamp(80px, 11vw, 180px); line-height: 1.02; }
+.home .heroInner { min-height: max(720px, 88svh); height: auto; padding-top: clamp(56px, 9vh, 142px); }
+.home .heroTitle { font-size: clamp(80px, min(11vw, 12.6vh), 180px); line-height: 1.02; }
+.home .heroSubtitle { margin-block: clamp(16px, 2.4vh, 24px) clamp(24px, 4.4vh, 44px); line-height: 1.4; }
 .home .heroBottom { padding-bottom: 24px; }
 .home[data-scroll-intro] .intro { min-height: 0; height: 100%; }
-.home[data-scroll-intro] .heroInner { position: relative; top: 0; height: auto; min-height: var(--opening-height); padding-top: 64px; }
-.home[data-scroll-intro] .heroTitle { font-size: clamp(96px, 13.6vw, 196px); line-height: 1.02; padding-block: 16px 24px; }
-.home[data-scroll-intro] .heroSubtitle { margin-block: 32px 64px; font-size: 24px; line-height: 1.5; }
-.home[data-scroll-intro] .heroBottom { padding-block: 24px 64px; gap: 48px; }
-.home[data-scroll-intro] .heroBottom p { font-size: 24px; max-width: 640px; line-height: 1.65; }
+.home[data-scroll-intro] .heroInner { position: relative; top: 0; height: auto; min-height: var(--opening-height); padding-top: clamp(32px, 6vh, 64px); }
+.home[data-scroll-intro] .heroTitle { font-size: clamp(84px, min(13.6vw, 14vh), 196px); line-height: 1.02; padding-block: 12px 20px; }
+.home[data-scroll-intro] .heroSubtitle { margin-block: clamp(16px, 3vh, 32px) clamp(24px, 5vh, 56px); font-size: clamp(19px, 2.4vh, 24px); line-height: 1.5; }
+.home[data-scroll-intro] .heroBottom { padding-block: clamp(16px, 2.4vh, 24px) clamp(24px, 5.5vh, 56px); gap: 48px; }
+.home[data-scroll-intro] .heroBottom p { font-size: clamp(18px, 2.4vh, 24px); max-width: 640px; line-height: 1.65; }
 @media(max-width:767px) {
  .home[data-scroll-intro] .heroInner { top: 0; height: auto; padding-top: 48px; }
  .home[data-scroll-intro] .heroTitle { font-size: clamp(44px, 15vw, 112px); padding-block: 16px 24px; line-height: 1.08; }
@@ -337,36 +338,44 @@
 .heroSecondary { color: #666; font-size: 13px; line-height: 1.5; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 @media (hover:hover) and (pointer:fine) { .heroScrollLink:hover, .heroSecondary:hover { color: #171717; } }
 
-/* Custom project inquiry block, static by design. */
-.inquiry { background: var(--paper); }
+/* Custom project inquiry block: static, fully opaque, no fade or wipe. */
+.inquiry { background: var(--paper); border-top: 1px solid var(--line); }
 .inquiryInner { display: flex; align-items: center; justify-content: space-between; gap: 40px; padding-block: clamp(72px, 8vw, 112px); }
 .inquiryTitle { max-width: 900px; font-size: var(--heading-section-size); font-weight: var(--heading-weight); line-height: var(--heading-line); letter-spacing: var(--heading-tracking); word-break: keep-all; }
 .inquiryCta { flex-shrink: 0; }
 @media (min-width: 768px) {
  .home[data-scroll-intro] .inquiryPanel { position: relative; z-index: 6; margin-top: calc(-1 * var(--opening-height) - var(--scene-overlap)); }
- .home[data-scroll-intro] .inquiryPanel .inquiry { position: sticky; top: var(--opening-top); height: var(--opening-height); min-height: 0; display: flex; flex-direction: column; justify-content: safe center; overflow: clip; width: 100%; max-width: none; padding: 32px var(--scene-inset); background: var(--paper); clip-path: inset(100% 0 0); }
+ .home[data-scroll-intro] .inquiryPanel .inquiry { position: sticky; top: var(--opening-top); height: var(--opening-height); min-height: 0; display: flex; flex-direction: column; justify-content: safe center; overflow: clip; width: 100%; max-width: none; padding: 32px var(--scene-inset); background: var(--paper); }
  .home[data-scroll-intro] .inquiryPanel .inquiryInner { width: 100%; max-width: none; margin-inline: 0; padding-block: 0; }
+ .home[data-scroll-intro] .inquiryPanel .inquiryTitle, .home[data-scroll-intro] .inquiryPanel .inquiryCta { opacity: 1; transform: none; }
 }
 
 /* render14 chapter: white background separates it from the studio chapters. */
 .render14 { background: #ffffff; color: #171717; border-top: 1px solid #e6e6e6; }
 .render14Inner { padding-block: clamp(72px, 9vw, 128px); }
-.render14Head { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; padding-bottom: 40px; border-bottom: 1px solid #e2e2e2; }
-.render14Title { font-size: var(--heading-section-size); font-weight: var(--heading-weight); line-height: 1; letter-spacing: var(--heading-tracking); }
-.render14Relation { margin-top: 16px; color: #171717; font-size: clamp(18px, 1.5vw, 23px); line-height: 1.5; }
-.render14Meta { display: flex; flex-direction: column; align-items: flex-end; gap: 18px; flex-shrink: 0; text-align: right; }
-.render14Price { color: #555; font-size: 14px; line-height: 1.6; }
-.render14Cta { display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-height: 52px; padding: 14px 26px; border: 1px solid #171717; background: #171717; color: #f5f5f5; font-size: 15px; font-weight: var(--link-weight); line-height: var(--body-compact-line); transition: background-color var(--motion-hover-duration) var(--motion-ease-out), color var(--motion-hover-duration) var(--motion-ease-out); }
-.render14Cta svg { transition: transform var(--motion-hover-duration) var(--motion-ease-out); }
-@media (hover:hover) and (pointer:fine) { .render14Cta:hover { background: #ffffff; color: #171717; } .render14Cta:hover svg { transform: translate(3px,-3px); } }
-.render14Grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; list-style: none; margin: 40px 0 0; padding: 0; }
+.render14Head { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title price" "relation cta"; align-items: end; column-gap: 40px; row-gap: 16px; padding-bottom: clamp(28px, 3vw, 40px); }
+.render14Title { grid-area: title; align-self: baseline; justify-self: start; font-size: var(--heading-section-size); font-weight: var(--heading-weight); line-height: 1; letter-spacing: var(--heading-tracking); }
+.render14Price { grid-area: price; align-self: baseline; justify-self: end; color: #555; font-size: 14px; line-height: 1.6; text-align: right; }
+.render14Relation { grid-area: relation; align-self: end; margin-top: 0; color: #171717; font-size: clamp(18px, 1.5vw, 23px); line-height: 1.5; }
+.render14Cta { grid-area: cta; align-self: end; justify-self: end; flex-shrink: 0; }
+.render14Grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px 16px; list-style: none; margin: 0; padding: 26px 0 0; border-top: 1px solid #e2e2e2; }
 .render14Grid > li { min-width: 0; }
-.render14Card { margin: 0; min-width: 0; }
+.render14Card { margin: 0; min-width: 0; display: flex; flex-direction: column; }
 .render14Thumb { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: #efefef; }
 .render14Thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.render14Card figcaption { margin-top: 9px; color: #666; font-size: 12px; line-height: 1.45; }
+.render14Card figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; margin-top: 10px; min-height: 1.45em; color: #666; font-size: 12px; line-height: 1.45; }
 .render14Card figcaption span { color: #999; }
 @media(max-width:1100px) { .render14Grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Short desktop viewports: tighten the Experience chapter so three full cards keep their rhythm. */
+@media (min-width: 768px) and (max-height: 820px) {
+ .home[data-scroll-intro] .experienceStage { padding-block: 14px; }
+ .home[data-scroll-intro] .workHeading { padding-bottom: 16px; }
+ .home[data-scroll-intro] .workHeading h2 { font-size: clamp(36px, 5vw, 60px); }
+ .home[data-scroll-intro] .workHeading :global(.section-header-copy) { margin-top: 8px; }
+ .home[data-scroll-intro] .workHeading :global(.section-header-copy) p { font-size: 19px; line-height: 1.5; }
+ .home[data-scroll-intro] .experienceProgress { margin-top: 12px; }
+}
 
 /* Mobile first screen: title, Korean copy, inquiry button, scroll cue. */
 @media(max-width:767px) {
@@ -385,8 +394,9 @@
  .inquiryInner { flex-direction: column; align-items: flex-start; gap: 28px; padding-block: 72px; }
  .inquiryTitle { font-size: var(--heading-section-size); }
  .render14Inner { padding-block: 72px; }
- .render14Head { flex-direction: column; align-items: flex-start; gap: 22px; padding-bottom: 28px; }
- .render14Meta { align-items: flex-start; text-align: left; gap: 14px; }
- .render14Grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 24px; }
+ .render14Head { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "relation" "price" "cta"; align-items: start; column-gap: 0; row-gap: 12px; padding-bottom: 24px; }
+ .render14Title, .render14Price, .render14Relation, .render14Cta { justify-self: start; align-self: start; text-align: left; }
+ .render14Price { margin-top: 8px; }
+ .render14Grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 10px; padding-top: 20px; }
  .render14Card figcaption { margin-top: 6px; font-size: 10px; line-height: 1.4; }
 }

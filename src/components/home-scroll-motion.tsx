@@ -171,7 +171,7 @@ export function HomeScrollMotion() {
       const scenes = [
         scene(home.querySelector('[data-statement-panel]'), select(styles.philosophy), 1.1),
         scene(experience, experienceStage, 2.0),
-        scene(home.querySelector('[data-inquiry-panel]'), select(styles.inquiry), 0.9),
+        scene(home.querySelector('[data-inquiry-panel]'), select(styles.inquiry), 0.5),
         scene(select(styles.methodPanel), select(styles.method), 1.8),
         scene(select(styles.insightsPanel), select(styles.insights), 1.4),
       ];
@@ -311,7 +311,12 @@ export function HomeScrollMotion() {
         const captionHeight = firstCard && cardVisual ? firstCard.offsetHeight - cardVisual.offsetHeight : 120;
         const padding = getComputedStyle(experienceStage);
         const cardSpace = available - parseFloat(padding.paddingTop) - parseFloat(padding.paddingBottom) - (workHeading?.offsetHeight ?? 0) - captionHeight - 44;
-        home.style.setProperty('--experience-card-width', `${Math.min(defaultWidth, Math.max(compact.matches ? 200 : 220, cardSpace * 0.75))}px`);
+        // Card height is 3/4 of its width, so the tallest that still fits is cardSpace / 0.75.
+        // On wide containers prefer three columns across; on narrow tablets let the rail show ~2.5.
+        const threeAcross = workHeading ? (workHeading.offsetWidth - 2 * 48) / 3 : defaultWidth;
+        const columnCap = threeAcross >= 300 ? threeAcross : defaultWidth;
+        const fitWidth = Math.max(compact.matches ? 200 : 220, Math.min(defaultWidth, columnCap, cardSpace * 1.2));
+        home.style.setProperty('--experience-card-width', `${fitWidth}px`);
         galleryTravel = Math.max(0, gallery.scrollWidth + inset * 2 - viewportWidth);
 
         chapters.forEach(chapter => {
@@ -349,6 +354,8 @@ export function HomeScrollMotion() {
         write(hero, 'pointerEvents', openingProgress > 1.2 ? 'none' : '');
 
         chapters.forEach((chapter, index) => {
+          // The inquiry block is static by design: no wipe, fade, or shift is ever written to it.
+          if (chapter === inquiry) return;
           const progress = (motion - chapter.start) / viewport;
           const hidden = round((1 - easeInOut(progress / OVERLAP)) * 100);
           // Every scene arrives as a vertical wipe from bottom.
