@@ -32,4 +32,8 @@
 
 기본 편집이 먼저다. 새로운 스크롤 효과를 추가하기 전 정렬·정보 순서·읽기 흐름을 확인한다. 기존 메뉴와 아코디언의 짧은 동작만 유지하며 prefers-reduced-motion을 존중한다. 제목 옆 프로젝트 화살표, 번호, View project 오버레이, 버튼 박스 장식을 다시 넣지 않는다.
 
+주 CTA 버튼은 사이트 전체에서 한 가지 모양만 쓴다. 검정 #171717 바탕에 #f5f5f5 글자, 모서리 둥글림 없음(0), 최소 높이 52px, 안쪽 여백 14px 28px, 글자와 화살표 간격 18px, 오른쪽 위 화살표(20px), 호버 시 바탕과 글자 반전. 헤더의 Contact와 홈 히어로·중간 문의·render14 보기·폼 버튼이 모두 같은 규칙(--cta-* 변수와 .action-button)을 쓴다.
+
+홈의 중간 문의 블록(‘브랜드의 언어와 컬러로 설계합니다.’)은 스크롤 전환의 페이드·와이프·이동을 걸지 않는 정적 블록이다. 항상 opacity 1로 보이고 위 Experience와는 1px 구분선으로 경계를 둔다.
+
 Pretendard 원본: https://github.com/orioncactus/pretendard/releases/tag/v1.3.9. public/fonts/OFL.txt에 라이선스가 있다. Poppins와 Inter는 @fontsource 패키지의 로컬 폰트 파일을 사용한다.

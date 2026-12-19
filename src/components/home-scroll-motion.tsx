@@ -96,9 +96,12 @@ export function HomeScrollMotion() {
       const anims: { stop: () => void }[] = [];
       if (!entered && window.scrollY < 20) {
         heroEntranceElements.forEach((element, index) => {
-          anims.push(animate(element, {
-            transform: [`translate3d(0, ${index < 3 ? motionSettings.enterDistance : motionSettings.enterDistance * 0.55}px, 0)`, 'translate3d(0, 0, 0)'],
-          }, { duration: motionSettings.enterDuration, delay: 0.03 + index * motionSettings.stagger * 0.7, ease: motionEase }));
+          const title = element.classList.contains(styles.titleLine);
+          // The hero title reveals with a blur once and comes to rest; it never loops.
+          anims.push(animate(element, title
+            ? { opacity: [0, 1], filter: ['blur(14px)', 'blur(0px)'], transform: [`translate3d(0, ${motionSettings.enterDistance}px, 0)`, 'translate3d(0, 0, 0)'] }
+            : { transform: [`translate3d(0, ${motionSettings.enterDistance * 0.55}px, 0)`, 'translate3d(0, 0, 0)'] },
+          { duration: motionSettings.enterDuration * (title ? 1.25 : 1), delay: 0.03 + index * motionSettings.stagger * 0.7, ease: motionEase }));
         });
       }
       entered = true;
@@ -168,12 +171,13 @@ export function HomeScrollMotion() {
       const scenes = [
         scene(home.querySelector('[data-statement-panel]'), select(styles.philosophy), 1.1),
         scene(experience, experienceStage, 2.0),
+        scene(home.querySelector('[data-inquiry-panel]'), select(styles.inquiry), 0.5),
         scene(select(styles.methodPanel), select(styles.method), 1.8),
         scene(select(styles.insightsPanel), select(styles.insights), 1.4),
       ];
       if (scenes.some(item => !item)) return;
-      const [statement, work, method, insights] = scenes as Scene[];
-      const chapters = [statement, work, method, insights];
+      const [statement, work, inquiry, method, insights] = scenes as Scene[];
+      const chapters = [statement, work, inquiry, method, insights];
       const galleryCards = [...gallery.querySelectorAll<HTMLElement>('li')];
       const workHeading = experienceStage.querySelector<HTMLElement>('.section-header');
       const workTitle = experienceStage.querySelector<HTMLElement>('#experience-title');
@@ -228,9 +232,12 @@ export function HomeScrollMotion() {
       const entranceAnimations: { stop: () => void }[] = [];
       if (!entered && window.scrollY < 20) {
         heroEntranceElements.forEach((element, index) => {
-          entranceAnimations.push(animate(element, {
-            transform: [`translate3d(0, ${index < 3 ? 32 : 14}px, 0)`, 'translate3d(0, 0, 0)'],
-          }, { duration: index < 3 ? motionSettings.enterDuration * 1.08 : motionSettings.enterDuration * 0.86, delay: 0.04 + index * motionSettings.stagger * 0.65, ease: motionEase }));
+          const title = element.classList.contains(styles.titleLine);
+          // The hero title reveals with a blur once and comes to rest; it never loops.
+          entranceAnimations.push(animate(element, title
+            ? { opacity: [0, 1], filter: ['blur(14px)', 'blur(0px)'], transform: ['translate3d(0, 32px, 0)', 'translate3d(0, 0, 0)'] }
+            : { transform: ['translate3d(0, 14px, 0)', 'translate3d(0, 0, 0)'] },
+          { duration: title ? motionSettings.enterDuration * 1.35 : motionSettings.enterDuration * 0.86, delay: 0.04 + index * motionSettings.stagger * 0.65, ease: motionEase }));
         });
       }
       entered = true;
@@ -304,7 +311,12 @@ export function HomeScrollMotion() {
         const captionHeight = firstCard && cardVisual ? firstCard.offsetHeight - cardVisual.offsetHeight : 120;
         const padding = getComputedStyle(experienceStage);
         const cardSpace = available - parseFloat(padding.paddingTop) - parseFloat(padding.paddingBottom) - (workHeading?.offsetHeight ?? 0) - captionHeight - 44;
-        home.style.setProperty('--experience-card-width', `${Math.min(defaultWidth, Math.max(compact.matches ? 200 : 220, cardSpace * 0.75))}px`);
+        // Card height is 3/4 of its width, so the tallest that still fits is cardSpace / 0.75.
+        // On wide containers prefer three columns across; on narrow tablets let the rail show ~2.5.
+        const threeAcross = workHeading ? (workHeading.offsetWidth - 2 * 48) / 3 : defaultWidth;
+        const columnCap = threeAcross >= 300 ? threeAcross : defaultWidth;
+        const fitWidth = Math.max(compact.matches ? 200 : 220, Math.min(defaultWidth, columnCap, cardSpace * 1.2));
+        home.style.setProperty('--experience-card-width', `${fitWidth}px`);
         galleryTravel = Math.max(0, gallery.scrollWidth + inset * 2 - viewportWidth);
 
         chapters.forEach(chapter => {
@@ -342,6 +354,8 @@ export function HomeScrollMotion() {
         write(hero, 'pointerEvents', openingProgress > 1.2 ? 'none' : '');
 
         chapters.forEach((chapter, index) => {
+          // The inquiry block is static by design: no wipe, fade, or shift is ever written to it.
+          if (chapter === inquiry) return;
           const progress = (motion - chapter.start) / viewport;
           const hidden = round((1 - easeInOut(progress / OVERLAP)) * 100);
           // Every scene arrives as a vertical wipe from bottom.
@@ -458,7 +472,7 @@ export function HomeScrollMotion() {
         openingTracks.forEach(track => track.animation.cancel());
         entranceAnimations.forEach(animation => animation.stop());
         [...entranceElements, ...heroEntranceElements, hero, heroContent, gallery, methodPicture].forEach(element => {
-          if (element) { element.style.opacity = ''; element.style.transform = ''; element.style.clipPath = ''; element.style.pointerEvents = ''; }
+          if (element) { element.style.opacity = ''; element.style.transform = ''; element.style.clipPath = ''; element.style.pointerEvents = ''; element.style.filter = ''; }
         });
         chapters.forEach(chapter => {
           chapter.root.style.height = '';

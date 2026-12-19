@@ -5,7 +5,9 @@ export function readMotionToken(name: string, fallback: number) {
   if (typeof window === 'undefined') return fallback;
   const value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   const parsed = Number.parseFloat(value);
-  return Number.isFinite(parsed) ? parsed : fallback;
+  if (!Number.isFinite(parsed)) return fallback;
+  // Browsers serialize some time tokens in milliseconds (`75ms`); callers expect seconds.
+  return value.endsWith('ms') ? parsed / 1000 : parsed;
 }
 
 export function readMotionEase(name = '--motion-ease-out'): [number, number, number, number] {

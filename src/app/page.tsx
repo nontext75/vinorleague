@@ -2,7 +2,7 @@ import { Hero } from '@/components/home-motion';
 import Image from 'next/image';
 import { HomeScrollMotion } from '@/components/home-scroll-motion';
 import { WorkGallery } from '@/components/work-gallery';
-import { StatementSection, ServicesSection } from '@/components/editorial-sections';
+import { StatementSection, ServicesSection, InquirySection, Render14Section } from '@/components/editorial-sections';
 import { SectionHeader } from '@/components/editorial';
 import { StoryList } from '@/components/story-list';
 import { stories } from '@/lib/content';
@@ -26,6 +26,7 @@ export const revalidate = 60;
 
 export default async function Home() {
   const workProjects = await getWorkProjects();
+  const latestStory = [...stories].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 1);
   return (
     <div className={`editorial-home ${styles.home}`}>
       <JsonLd data={organizationData()} />
@@ -64,6 +65,9 @@ export default async function Home() {
         </div>
         </div>
       </section>
+      <div className={styles.inquiryPanel} data-inquiry-panel>
+        <InquirySection />
+      </div>
       <div className={styles.methodPanel} data-chapter-panel>
         <ServicesSection />
       </div>
@@ -78,11 +82,12 @@ export default async function Home() {
           href="/news"
           label="이야기 전체 보기"
         />
-        <StoryList items={stories.slice(0, 3)} />
+        <StoryList items={latestStory} />
       </div>
       </section>
       </div>
-      {/* The shared footer completes the sixth section: project inquiry and wordmark. */}
+      <Render14Section />
+      {/* The shared footer completes the last section: project inquiry and wordmark. */}
     </div>
   );
 }

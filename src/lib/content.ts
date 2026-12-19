@@ -10,6 +10,7 @@ export type Project = {
   client: string;
   period: string;
   overview: string;
+  evidence?: string;
   seoTitle?: string;
   seoDescription?: string;
   sortOrder?: number;

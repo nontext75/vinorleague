@@ -81,6 +81,7 @@ export const getWorkProjects = cache(async (): Promise<Project[]> => {
         client: document.client || fallback?.project.client || '',
         period: document.period || '',
         overview: document.overview || fallback?.project.overview || '',
+        evidence: document.evidence || fallback?.project.evidence,
         seoTitle: document.seoTitle || undefined,
         seoDescription: document.seoDescription || undefined,
         sortOrder: document.sortOrder ?? fallback?.order ?? 1000 + bySlug.size * 10,
